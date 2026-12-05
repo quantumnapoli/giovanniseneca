@@ -216,7 +216,9 @@
           .from(img, { scale: 1.18, opacity: 0, duration: 2.4 })
           .from(chars, { yPercent: 115, rotate: 5, duration: 1.5, stagger: 0.035 }, 0.15)
           .from($$('.hero-role, .hero-lead, .hero-cta > *', hero), { y: 28, opacity: 0, duration: 1.2, stagger: 0.09 }, 0.75)
-          .from(row, { y: -24, opacity: 0, duration: 1 }, 0.9);
+          // clearProps: un transform rimasto sull'header farebbe da contenitore al menu mobile (position: fixed)
+          // e lo schiaccerebbe nei 72px della barra
+          .from(row, { y: -24, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0.9);
         // allo scroll la foto scende piano e il testo si allontana
         g.to(img, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
         g.to(inner, { yPercent: -22, opacity: 0.1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });

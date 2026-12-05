@@ -2,7 +2,7 @@ import {
   SITE, LINKS, UI, HOME_PATH, SECTION, sectionHref, albumUrl,
   HOME, CITIES, BIO, PROJECTS_PAGE, PROJECTS, ALBUMS_PAGE, ALBUMS, GALLERY_PAGE, GALLERY, BOOKING,
 } from './data.mjs';
-import { esc, tr, icon, photo, cover, streamChips, video, largestPhoto, photos } from './lib.mjs';
+import { esc, tr, icon, photo, cover, streamChips, spotifyPlayer, video, largestPhoto, photos } from './lib.mjs';
 
 const abs = (p) => SITE.url + p;
 const P = (t) => `<p>${esc(t)}</p>`;
@@ -166,7 +166,11 @@ function albumsSection(lang) {
   return `<section class="sec theme-light" id="${id}" data-section data-curtain aria-labelledby="${id}-title">
   <div class="wrap">
     ${secHead(id, a.h1, '', a.lead)}
-    <div class="listen-row"><span class="listen-label">${esc(a.listenAll)}</span>${streamChips(lang)}</div>
+    <div class="listen-all">
+      <h3 class="listen-label">${esc(a.listenAll)}</h3>
+      ${spotifyPlayer(lang)}
+      <div class="listen-row"><span class="listen-label">${esc(ui.alsoOn)}</span>${streamChips(lang)}</div>
+    </div>
     <ul class="mosaic">${ALBUMS.map(item).join('')}</ul>
     <p class="fine">${esc(a.streamNote)}</p>
   </div>
@@ -314,7 +318,11 @@ function album(al, i, lang) {
       <p class="album-kind">${esc(tr(al.kind, lang))}</p>
       <p class="album-desc">${esc(tr(al.desc, lang))}</p>
       ${al.award ? `<p class="album-award">${esc(tr(al.award, lang))}</p>` : ''}
-      <div class="listen-block"><h2 class="listen-label">${esc(ui.listenTo)}</h2>${streamChips(lang, al)}</div>
+      <div class="listen-block">
+        <h2 class="listen-label">${esc(ui.listenTo)}</h2>
+        ${spotifyPlayer(lang, al)}
+        <div class="listen-row"><span class="listen-label">${esc(ui.alsoOn)}</span>${streamChips(lang, al)}</div>
+      </div>
     </div>
   </div>
 </section>

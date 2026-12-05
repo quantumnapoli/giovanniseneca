@@ -15,6 +15,8 @@ export const SITE = {
 export const LINKS = {
   // Streaming (DistroKid distribuisce su tutte le piattaforme)
   spotify: 'https://open.spotify.com/intl-it/artist/26uRLwPbRTD3WtLhRaXdri/discography/album',
+  // Player Spotify incorporato nella pagina (si ascolta senza uscire dal sito)
+  spotifyArtistId: '26uRLwPbRTD3WtLhRaXdri',
   appleMusic: 'https://music.apple.com/it/artist/giovanni-seneca/1712989382',
   youtubeMusic: 'https://www.youtube.com/channel/UCERQMnGJ4K-M6dtjR_wt-cw',
   // Social
@@ -54,7 +56,9 @@ export const UI = {
     switchTo: 'English',
     switchLabel: 'Read this page in English',
     nav: { bio: 'Biografia', projects: 'Progetti', albums: 'Album', gallery: 'Gallery', news: 'News', booking: 'Booking' },
-    listenTo: 'Ascolta su',
+    listenTo: 'Ascolta',
+    alsoOn: 'Anche su',
+    playerTitle: 'Player Spotify',
     social: 'Social',
     artisticDirection: 'Direzione artistica',
     siteBy: 'Sito a cura di',
@@ -90,7 +94,9 @@ export const UI = {
     switchTo: 'Italiano',
     switchLabel: 'Leggi questa pagina in italiano',
     nav: { bio: 'Biography', projects: 'Projects', albums: 'Albums', gallery: 'Gallery', news: 'News', booking: 'Booking' },
-    listenTo: 'Listen on',
+    listenTo: 'Listen',
+    alsoOn: 'Also on',
+    playerTitle: 'Spotify player',
     social: 'Social',
     artisticDirection: 'Artistic direction',
     siteBy: 'Site by',
@@ -390,7 +396,7 @@ export const ALBUMS_PAGE = {
       'La discografia di Giovanni Seneca: Margini Abitabili, Ecanes, Errando, Serenata Mediterranea, Mutaforme e Per Aspera. Ascolta su Spotify, Apple Music e YouTube.',
     h1: 'Album',
     lead: 'Sei dischi di musica originale per chitarra, dalla canzone d’autore all’orchestra d’archi.',
-    listenAll: 'Ascolta tutti i dischi su',
+    listenAll: 'Ascolta tutti i brani qui',
     latest: 'Ultima uscita',
     // il link va alla discografia dell’artista, non al singolo disco
     streamNote: 'Tutti gli album sono disponibili su ogni piattaforma digitale.',
@@ -401,7 +407,7 @@ export const ALBUMS_PAGE = {
       'Giovanni Seneca’s discography: Margini Abitabili, Ecanes, Errando, Serenata Mediterranea, Mutaforme and Per Aspera. Listen on Spotify, Apple Music and YouTube.',
     h1: 'Albums',
     lead: 'Six albums of original music for guitar, from the singer-songwriter song to the string orchestra.',
-    listenAll: 'Listen to all the albums on',
+    listenAll: 'Listen to every track here',
     latest: 'Latest release',
     streamNote: 'Every album is available on all digital platforms.',
   },
@@ -419,6 +425,9 @@ export const ALBUMS = [
       en: 'Acoustic recording of songs and instrumental pieces with original music composed and performed by Giovanni Seneca, lyrics by Gilberto Severini, guest vocalist Rossana Casale. Voice, guitar, wind instruments and accordion.',
     },
     award: { it: 'Premio Piero Ciampi, Livorno 2000', en: 'Piero Ciampi Prize, Livorno 2000' },
+    // ID Spotify dell'album (la parte dopo /album/ nel link): con l'ID la pagina suona proprio questo disco,
+    // senza resta il player con tutti i brani dell'artista.
+    spotifyId: '1h69ISTA23yQ96b9zmAgpG',
     // Link diretti al singolo album (uscita 2024), oltre ai link all’artista
     direct: {
       spotify: 'https://open.spotify.com/intl-it/album/1h69ISTA23yQ96b9zmAgpG?si=SrK9nyHCRXuka6u1bR1d0A',
@@ -457,6 +466,7 @@ export const ALBUMS = [
   },
   {
     slug: 'ecanes',
+    spotifyId: '', // da inserire
     title: 'Ecanes',
     year: '2014',
     kind: { it: 'Chitarra, contrabbasso e percussioni', en: 'Guitar, double bass and percussion' },
@@ -468,6 +478,7 @@ export const ALBUMS = [
   },
   {
     slug: 'errando',
+    spotifyId: '', // da inserire
     title: 'Errando',
     year: '2013',
     kind: { it: 'Chitarra sola', en: 'Solo guitar' },
@@ -480,6 +491,7 @@ export const ALBUMS = [
   },
   {
     slug: 'serenata-mediterranea',
+    spotifyId: '', // da inserire
     title: 'Serenata Mediterranea',
     year: '2010',
     kind: { it: 'Chitarra e orchestra d’archi', en: 'Guitar and string orchestra' },
@@ -491,6 +503,7 @@ export const ALBUMS = [
   },
   {
     slug: 'mutaforme',
+    spotifyId: '', // da inserire
     title: 'Mutaforme',
     year: '2009',
     kind: { it: 'Chitarra ed elettronica', en: 'Guitar and electronics' },
@@ -502,6 +515,7 @@ export const ALBUMS = [
   },
   {
     slug: 'per-aspera',
+    spotifyId: '', // da inserire
     title: 'Per Aspera',
     year: '2008',
     kind: { it: 'Chitarra e strumenti vari', en: 'Guitar and various instruments' },

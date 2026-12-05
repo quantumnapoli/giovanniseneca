@@ -38,11 +38,19 @@ export function cover(slug, { sizes = '320px', alt = '', cls = '', priority = fa
   } ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
-/** Pulsanti "Ascolta su". Se l'album ha link diretti li usa, altrimenti la discografia dell'artista. */
+/** Player Spotify dentro la pagina: l'album se ne conosciamo l'ID, altrimenti tutti i brani dell'artista. */
+export function spotifyPlayer(lang, album) {
+  const ui = UI[lang];
+  const id = album?.spotifyId;
+  const src = id ? `https://open.spotify.com/embed/album/${id}` : `https://open.spotify.com/embed/artist/${LINKS.spotifyArtistId}`;
+  const title = `${ui.playerTitle}: ${album ? album.title : 'Giovanni Seneca'}`;
+  return `<div class="player"><iframe src="${src}?utm_source=generator&amp;theme=0" title="${esc(title)}" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`;
+}
+
+/** Altre piattaforme (Spotify si ascolta già nel player in pagina). */
 export function streamChips(lang, album) {
   const d = album?.direct || {};
   const items = [
-    { name: 'Spotify', href: d.spotify || LINKS.spotify, ico: 'spotify-logo' },
     { name: 'Apple Music', href: d.appleMusic || LINKS.appleMusic, ico: 'apple-logo' },
     ...(d.amazonMusic ? [{ name: 'Amazon Music', href: d.amazonMusic, ico: 'amazon-logo' }] : []),
     { name: 'YouTube', href: LINKS.youtubeMusic, ico: 'youtube-logo' },
