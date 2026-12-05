@@ -166,11 +166,7 @@ function albumsSection(lang) {
   return `<section class="sec theme-light" id="${id}" data-section data-curtain aria-labelledby="${id}-title">
   <div class="wrap">
     ${secHead(id, a.h1, '', a.lead)}
-    <div class="listen-all">
-      <h3 class="listen-label">${esc(a.listenAll)}</h3>
-      ${spotifyPlayer(lang)}
-      <div class="listen-row"><span class="listen-label">${esc(ui.alsoOn)}</span>${streamChips(lang)}</div>
-    </div>
+    <div class="listen-row"><span class="listen-label">${esc(ui.alsoOn)}</span>${streamChips(lang)}</div>
     <ul class="mosaic">${ALBUMS.map(item).join('')}</ul>
     <p class="fine">${esc(a.streamNote)}</p>
   </div>
@@ -320,7 +316,7 @@ function album(al, i, lang) {
       ${al.award ? `<p class="album-award">${esc(tr(al.award, lang))}</p>` : ''}
       <div class="listen-block">
         <h2 class="listen-label">${esc(ui.listenTo)}</h2>
-        ${spotifyPlayer(lang, al)}
+        ${al.spotifyId ? spotifyPlayer(lang, al) : ''}
         <div class="listen-row"><span class="listen-label">${esc(ui.alsoOn)}</span>${streamChips(lang, al)}</div>
       </div>
     </div>

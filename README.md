@@ -30,7 +30,7 @@ npm run images    # rigenera foto, copertine e video ottimizzati (serve Pillow e
 
 ### Aggiornare i link di ascolto
 
-Gli album si ascoltano dentro il sito con il player Spotify incorporato. Per far suonare a una scheda proprio il suo disco, metti in `spotifyId` (in `ALBUMS`, `src/data.mjs`) la parte del link Spotify dopo `/album/`; se è vuoto la scheda mostra il player con tutti i brani dell'artista. I link ad Apple Music, Amazon Music e YouTube stanno in `LINKS` e in `direct`.
+Gli album si ascoltano dentro il sito con il player Spotify incorporato. Ogni scheda mostra il player del proprio disco: metti in `spotifyId` (in `ALBUMS`, `src/data.mjs`) la parte del link Spotify dopo `/album/`. I link ad Apple Music, Amazon Music e YouTube stanno in `LINKS` e in `direct`.
 
 ## Pubblicazione
 

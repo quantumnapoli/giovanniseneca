@@ -38,12 +38,11 @@ export function cover(slug, { sizes = '320px', alt = '', cls = '', priority = fa
   } ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
-/** Player Spotify dentro la pagina: l'album se ne conosciamo l'ID, altrimenti tutti i brani dell'artista. */
+/** Player Spotify del singolo album, dentro la pagina. */
 export function spotifyPlayer(lang, album) {
   const ui = UI[lang];
-  const id = album?.spotifyId;
-  const src = id ? `https://open.spotify.com/embed/album/${id}` : `https://open.spotify.com/embed/artist/${LINKS.spotifyArtistId}`;
-  const title = `${ui.playerTitle}: ${album ? album.title : 'Giovanni Seneca'}`;
+  const src = `https://open.spotify.com/embed/album/${album.spotifyId}`;
+  const title = `${ui.playerTitle}: ${album.title}`;
   return `<div class="player"><iframe src="${src}?utm_source=generator&amp;theme=0" title="${esc(title)}" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`;
 }
 
