@@ -25,6 +25,8 @@ export const LINKS = {
   adriatico: 'https://www.adriaticomediterraneo.eu',
   rara: 'http://www.rara.it/',
   credit: 'https://www.massimomorgante.it',
+  // Banner cookie e policy (GetTerms)
+  cookiePolicy: 'https://gettermscdn.com/view/MXAif/cookies/en-us',
 };
 
 // ---------------------------------------------------------------------------

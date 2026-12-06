@@ -40,6 +40,10 @@ export function layout(o, assets) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GetTerms CMP: il blocker resta sincrono e prima di ogni altro script, altrimenti non blocca i cookie -->
+<link rel="preload" href="https://gettermscmp.com/cookie-consent/blocker/232e2b3e-e6a8-46b0-82ab-446e5615a3e4/en-us?auto=true" as="script">
+<script type="text/javascript" src="https://gettermscmp.com/cookie-consent/blocker/232e2b3e-e6a8-46b0-82ab-446e5615a3e4/en-us?auto=true"></script>
+<script async type="text/javascript" src="https://gettermscmp.com/cookie-consent/widget/232e2b3e-e6a8-46b0-82ab-446e5615a3e4/en-us?auto=true"></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(path)}">
@@ -109,6 +113,7 @@ ${body}
   </div>
   <div class="wrap footer-bottom">
     <p>&copy; ${SITE.year} Giovanni Seneca. ${esc(ui.rights)}.</p>
+    <p><a class="link" href="${LINKS.cookiePolicy}" target="_blank" rel="noopener noreferrer">Cookie policy</a></p>
     <p>${esc(ui.siteBy)} <a class="link" href="${LINKS.credit}" target="_blank" rel="noopener noreferrer">Massimo Morgante</a></p>
   </div>
 </footer>
